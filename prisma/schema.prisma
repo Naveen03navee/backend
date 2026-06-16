@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(uuid())
+  phone         String   @unique
+  name          String
+  role          String   // "RIDER" or "DRIVER"
+  carType       String?  // mini, prime, suv, sedan
+  vehicleModel  String?
+  vehicleNumber String?
+  licenseNumber String?
+  isAdmin       Boolean  @default(false)
+  isActive      Boolean  @default(true)
+  vehicleIsElectric Boolean? @default(true)
+  batteryPercent     Int?
+  password      String?
+  resetToken    String?
+  resetTokenExpiry DateTime?
+  createdAt     DateTime @default(now())
+}
+
+model Ride {
+  id         String   @id @default(uuid())
+  riderId    String   // Eventually, this will link to User.id
+  driverId   String
+  rideType   String   // mini, prime, suv, sedan
+  pickupLat  Float
+  pickupLng  Float
+  dropLat    Float?
+  dropLng    Float?
+  distanceKm Float?
+  etaSeconds Int?
+  fare       Float
+  status     String   // "PENDING", "ACCEPTED", "COMPLETED"
+  createdAt  DateTime @default(now())
+}

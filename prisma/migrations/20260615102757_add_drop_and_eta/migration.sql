@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE "Ride" ADD COLUMN     "distanceKm" DOUBLE PRECISION,
+ADD COLUMN     "dropLat" DOUBLE PRECISION,
+ADD COLUMN     "dropLng" DOUBLE PRECISION,
+ADD COLUMN     "etaSeconds" INTEGER;
