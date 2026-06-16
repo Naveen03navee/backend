@@ -12,7 +12,14 @@ import Redis from 'ioredis';
   providers: [
     {
       provide: 'REDIS_CLIENT',
-      useFactory: () => new Redis(6379, '127.0.0.1'),
+      useFactory: () => {
+        if (process.env.REDIS_URL) {
+          console.log('Connecting to Cloud Redis...');
+          return new Redis(process.env.REDIS_URL);
+        }
+        console.log('Connecting to Local Redis...');
+        return new Redis(6379, '127.0.0.1');
+      },
     },
     RideGateway, 
     LocationService,
